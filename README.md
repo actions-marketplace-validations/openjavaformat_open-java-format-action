@@ -9,7 +9,7 @@ No Java, Maven, or Gradle required — downloads a native binary from Maven Cent
 The version of open-java-format to check with goes in `.open-java-format-version` at the repository root, one of the versions on [Maven Central](https://repo1.maven.org/maven2/dev/openjavaformat/open-java-format-native/):
 
 ```
-2.98.0.6
+21.2.0
 ```
 
 The action and the [pre-commit hook](#git-pre-commit-hook) both read that file, so the two cannot drift apart; without it, both stop and ask for it. The action itself needs no inputs:
@@ -47,7 +47,7 @@ Files are checked in the open-java-format style, the formatter's only style. Whe
 ```bash
 open-java-format --replace <files>
 # or, with Java 21 or later
-java -jar open-java-format-2.98.0.6-all.jar --replace <files>
+java -jar open-java-format-21.2.0-all.jar --replace <files>
 ```
 
 ## Excluding files
@@ -162,3 +162,7 @@ The hook reads the version from the same [`.open-java-format-version`](#usage) f
 - Windows x86_64
 
 There is no native binary for Windows on ARM or for musl-based Linux such as Alpine.
+
+## Merging pull requests
+
+A pull request is merged by itself once abashev has commented `approve` on it and `build` passes, [as in the docs repository](https://github.com/openjavaformat/docs#merging-pull-requests).
